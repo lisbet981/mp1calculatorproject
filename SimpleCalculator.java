@@ -6,9 +6,30 @@ public class SimpleCalculator {
     }
 
 }
+// import java.util.*; 
+// public class SimpleCalculatorStarterCode{ 
+//     public static void main(String[] args) {
+//         Scanner input = new Scanner(System.in);  
+//         System.out.print("Enter name: ");
+//         String name = input.nextLine();
+//         System.out.print("Welcome " + name );
 
-// int a = 10, b = 3;
-//  System.out.println(a + b); // 13
-//  System.out.println(a - b); // 7
-//  System.out.println(a * b); // 30
-//  System.out.println(a / b); // 3
+//         // The numbers being inputing 
+//         System.out.print(" Enter the First number to your equation, *only numbers 1-10*?");
+//        double number1 = input.nextDouble();
+//         System.out.print(" Enter the Second number to your equation, *only numbers 1-10*?");
+//        double number2 = input.nextDouble();
+
+//         input.nextLine();
+
+//         System.out.print("How would you like to solve these two numbers equation, (ex: +, -, *, +)?");
+//         String operation = input.nextLine();
+//         char operation
+//         double results;
+
+//   if (operation == '+') {
+//             result = num1 + num2;
+//             System.out.println("Result: " + result);
+//         } else if (operation == '-') {
+//             result = num1 - num2;
+//             System.out.println("Result: " + result);
