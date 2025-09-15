@@ -57,29 +57,32 @@ public class SimpleCalculatorStarterCode{
                 System.out.println(results);
             } else{
                 System.out.println("Division Equation Error, Please Try Again");
-            }else if (operation.equals("sqrt")){
-                if (number1 >= 0){
-                    results = Math.sqrt((number1));
-                    System.out.println(results );
+            } 
+        } else if (operation.equals("sqrt")){ ///fix this
+                if (number1 >= 0) {
+                    results = Math.sqrt(number1);
+                    System.out.println(results);
                 } else {
                     System.out.println(" Equation Error, Please Try Again");
-                } else {
+                } 
+
+            } else {
                     System.out.println("Invalid operator");
                 }
-            }
+            
             System.out.println("Do you want to continue Calculating?(Yes/No)");
             String answer = input.nextLine().toUpperCase();
-            if(!answer.equals(("Yes"))){
+            if(!answer.equals("Yes")){
                 System.out.println("Okay then, lets continue :D ");
                 break;
             }
         }
-    
+        input.close();
             } 
-       
-       input.close();
-
-    }
+       }
     
-} 
+
+    
+    
+ 
  
