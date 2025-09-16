@@ -33,3 +33,20 @@ public class SimpleCalculator {
 //         } else if (operation == '-') {
 //             result = num1 - num2;
 //             System.out.println("Result: " + result);
+
+
+
+
+// Math Example
+/**
+ * 
+public class MathExample {
+public static void main(String[] args) {
+ double myRandomNum = Math.random(); // generates a number between 0.0 and 1.0
+ System.out.println("\nGenerates a random number from 0.0 to 1.0: " + myRandomNum);
+
+ int randomNum = (int)(Math.random() * 100) + 1; // gives a number from 1 to 100
+ System.out.println("\nGenerates a random number from 1 to 100: " + randomNum);
+ }
+ }
+ */
