@@ -1,8 +1,9 @@
 // ● NAME: Lisbet Bautista 
 // ● DATE: Sep 28, 11:59 PM
 // ● VERSION: v1
-// ● SOURCES USED: // Websites, documentation, code snippets
-// ● COMMENTS / NOTES:
+// ● SOURCES USED: // google and chagpt * because It told me that I have to place a lowercase in my results if else statment 
+//and the error that I had was placing a lowercase instead of an uppercase 😒
+// ● COMMENTS / NOTES: for what I'm using my Celsius, Fahrenheit, and Kelvin and brackests to not get confused 
 
 import java.util.Scanner;
 
@@ -17,14 +18,14 @@ public class TemperatureCoverter {
 
      Scanner input = new Scanner(System.in);
 
-     System.out.print("Hey there, today you will be able to type in a number and convert it into ONE of these formulas of your choice Ex; Celsius(℃), Fahrenheit(℉), and Kelvin(K), okay now lets get started  \n ");
+     System.out.print("Hey there, today you will be able to type in a number and convert it into ONE of these formulas of your choice Ex; Celsius(°C), Fahrenheit(°F), and Kelvin(K), okay now lets get started  \n ");
    
      while (true) {
       
   
      System.out.println("Enter The Number that You Would Like to Convert; ");
-     String UserNumber = input.nextLine();
-     double userNumber = Double.parseDouble(UserNumber);
+     String UserNumber = input.nextLine(); //this is for the out.println
+     double userNumber = Double.parseDouble(UserNumber); // this is for the equation
      
      System.out.println("In what formula would you want to convert " + UserNumber +" into (Celsius, Fahrenheit, and Kelvin,);");
      String formula = input.nextLine();
@@ -32,24 +33,23 @@ public class TemperatureCoverter {
       double results;
       double Solution;
 
-     if (formula.equals("Celsius")){
-        results = (userNumber - CelsiusNumber1) * CelsiusSecondNumber;
+     if (formula.equals("Celsius")){                         
+        results = (userNumber - CelsiusNumber1) * CelsiusSecondNumber; //number to celsius //
         System.out.println(results + " °C");
 
      }  else if( formula.equals("Fahrenheit")){
       if(userNumber> 0){
-        results = (userNumber * FahrenheitNumber1) + FahrenheitSecondNumber;
+        results = (userNumber * FahrenheitNumber1) + FahrenheitSecondNumber;      //number to Fahrenheit //
       System.out.println(results + " °F");
       }else{
         System.out.println("You Can NOT Go below 0 in FAHRENHEIT!!!!!! Please try again;");
           break;
       }
     } else if( formula.equals("Kelvin")){
-      results = (userNumber - FahrenheitSecondNumber ) * CelsiusSecondNumber;
+      results = (userNumber - FahrenheitSecondNumber ) * CelsiusSecondNumber;    // it has to subtract (number -32) * 5/9 to = A Celsius Number then + 273.15 -> to become a Kelvin Number
      Solution = results + KelvinLastNumber;
-      System.out.println(Solution + " K");
+      System.out.println("Your Current Weather " + Solution + " K");
     }
-   
    
    
       }
