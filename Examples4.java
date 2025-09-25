@@ -96,7 +96,7 @@ public class Examples4 {
 // int a = 10;
 // int b = 5;
 // boolean result = (a % b == 0);
-// System.out.println(result); //"output wil be (true) bc 5 can go into 10 with no number remainding "
+// System.out.println(result); //"output will be (true) bc 5 can go into 10 with no number remainding "
 
 // Challenge #15
 // float f = 7.99f;
