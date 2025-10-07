@@ -1,23 +1,23 @@
 import java.security.SecureRandom;
-import java.util.Random;
 import java.util.Scanner;
 
 public class PasswordGenerator {
-static String UPPERCASE_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-static String LOWECASE_ALPHABET = "abcdefghijklmnopqrstuvwxz";
-static String NUMBERS = "0123456789";
-static String SPECIALCHARACTERS = "!@#$%^&*()";
+    //my generators 
+static final String UPPERCASE_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+static final String LOWECASE_ALPHABET = "abcdefghijklmnopqrstuvwxz";
+static final String NUMBERS = "0123456789";
+static final String SPECIALCHARACTERS = "!@#$%^&*()";
 
 
 public static void main(String[] args){
 Scanner input = new Scanner(System.in);
 SecureRandom random = new SecureRandom();
-Random Password = new Random();
 
 System.out.println("You have come to the right place to Create a 👩‍💻Password!\n");
 
+while(true){ //my loop//
 System.out.print("How long would you like your Password to be?");
-int length = Integer.parseInt(input.nextLine());
+int Userslength = Integer.parseInt(input.nextLine());
 
 System.out.print("How many Uppercase's would you want?");
 int numUppercase = Integer.parseInt(input.nextLine());
@@ -31,6 +31,24 @@ int numbers =Integer.parseInt(input.nextLine());
 System.out.print("How many special characters whould you want?");
 int specialCharacters = Integer.parseInt(input.nextLine());
 
+int totalSelection = numUppercase + numLowercase + numbers + specialCharacters;
+
+//this is just to tell the user that if something does not match this will appear to them 
+if(totalSelection != Userslength){
+    System.out.println("\n I'm sorry there seems to be an error your selection of Characters " + totalSelection + " does not match");
+ 
+    //Would the user like to continue//
+    System.out.println("Would you like to try again? (yes/no)");
+     String tryAgain = input.nextLine().trim().toLowerCase();
+
+     if(!tryAgain.equals("yes")){
+        System.out.println("okay then, Thanks for coming to the one and only best Password Maker 😁! GOODBYE!!!!!!");
+      break;
+    } 
+    System.out.println();
+    continue;
+}
+    
 //this is what's setting up the base on the users input 
 StringBuilder password = new StringBuilder();
 
@@ -46,20 +64,33 @@ for(int i = 0; i < numbers; i++){
 for (int i=0; i < specialCharacters; i++){
     password.append(SPECIALCHARACTERS.charAt(random.nextInt(SPECIALCHARACTERS.length())));
 }
+    String CompleteChars = password.toString();
+    StringBuilder finalpassword = new StringBuilder();
 
-    String finalpassword = shuffleString(password.toString(), random);
-    System.out.println("\n Your Final Password is: " + finalpassword);
+    while (CompleteChars.length() > 0) {
+        int index = random.nextInt(CompleteChars.length());
+        finalpassword.append(CompleteChars.charAt(index));
 
-}//don't touch
-}// don't touch
+        //this is what's going to make sure that theres no passwords repeating
+        CompleteChars = CompleteChars.substring(0, index) + CompleteChars.substring(index + 1);
+    }
+    //This Is The Final Output To See The Password
+        System.out.println("\n Your New Password is: " + finalpassword.toString());
+ 
+        //Here We're Asking If the User would like to Continue AGAIN
+        System.out.println("Would you like to try again? (yes/no)");
+     String tryAgain = input.nextLine().trim().toLowerCase();
 
- private static String shuffleString(String input, SecureRandom random) {
+     if(!tryAgain.equals("yes")){
+        System.out.println("okay then, Thanks for coming to the one and only best Password Maker 😁! GOODBYE!!!!!!");
+      break;
+    } 
+    System.out.println();
 }
+input.close();
 
-// String OutCome = UPPERCASE_ALPHABET + LOWECASE_ALPHABET + NUMBERS  + SPECIALCHARACTERS;
-// SecureRandom PasswordGenerator = new SecureRandom();
-
-
+} //don't touch
+}// don't touch
 
 
 

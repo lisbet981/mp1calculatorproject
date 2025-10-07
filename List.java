@@ -1,7 +1,8 @@
 // import java.util.LinkedList;
+// import java.util.ArrayList;
 
-public class Examples4 {
-    public static void main(String[] args) {
+// public class Examples4 {
+//     public static void main(String[] args) {
 
 //CHALLENGE ONE:
 // int[] arr = new int[3];  "this is wrong in the form that if place "new int[3]" than you shouldn't have "arr[3] = 40" you can only have it in one place --NOT BOTH-- "
@@ -102,9 +103,17 @@ public class Examples4 {
 // float f = 7.99f;
 // int n = (int) f;
 // System.out.println(n); "output wil be (7) it doesn't run up "
+    // }
+// }
 
-    }
-}
+import java.util.*;
+public class ListExa,p
+List<String> groceries = new ArrayList<>();
+groceries.add("Cheese");
+groceries.add("Mayo");
+groceries.add("Milk");
+groceries.add("1, Bacon");
+
 
 
 
