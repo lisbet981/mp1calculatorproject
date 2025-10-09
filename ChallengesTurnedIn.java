@@ -106,13 +106,7 @@
     // }
 // }
 
-import java.util.*;
-public class ListExa,p
-List<String> groceries = new ArrayList<>();
-groceries.add("Cheese");
-groceries.add("Mayo");
-groceries.add("Milk");
-groceries.add("1, Bacon");
+
 
 
 
