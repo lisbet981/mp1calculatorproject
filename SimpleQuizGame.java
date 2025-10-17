@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Scanner;
 
 public class SimpleQuizGame {
@@ -28,22 +29,22 @@ public class SimpleQuizGame {
  answer.add("B");// Mount Everest
  level.add("Easy");
 
- question.add("How do you say \"hello\" in Japanese? \n");
+ question.add("How do you say \"hello\" in Japanese?");
  usersOptions.add(new String[] { "A)Kawaii", "B)Kon'nichiwa", "C)Sugoi", "D)Suteki" });
  answer.add("B");// Kon'nichiwa
  level.add("Easy");
 
- question.add("What is the largest planet in our solar system? \n");
+ question.add("What is the largest planet in our solar system?");
  usersOptions.add(new String[] { "A)Earth", "B)Jupiter", "C)Mercury", "D) Mars" });
  answer.add("B");// Jupiter
  level.add("Easy");
 
- question.add("Who painted the Mona Lisa? \n");
+ question.add("Who painted the Mona Lisa? ");
  usersOptions.add(new String[] { "AFrida Kahlo", "B)Leonardo da Vinci", "C)Johannes Vermeer", "D)Pierre-Auguste" });
  answer.add("B"); // "Leonardo da Vinci"
  level.add("easy");
 
- question.add("Which part of your body contains a bone called the ‘Funny Bone’? \n");
+ question.add("Which part of your body contains a bone called the ‘Funny Bone’?");
  usersOptions.add(new String[] { "A) Elbow", "B)Knee", "C)Foot", "D) hip" });
  answer.add("A"); // "Elbow"
  level.add("easy");
@@ -51,77 +52,101 @@ public class SimpleQuizGame {
 /*------------------------------------------------------------------------------------------------------*/
    //  These questions will pop up one by one, because the user typed in "MIDEOCER" 
      
-    question.add("In what city does the law prohibit eating fried chicken with a fork? \n");
+    question.add("In what city does the law prohibit eating fried chicken with a fork? ");
     usersOptions.add(new String[] { "A) Gainesville", "B) Lakewood", "C) New York", "D) Tokyo" });
     answer.add("A"); // Gainesville
     level.add("Mideocer");
 
-    question.add("What animal hibernates the longest?  \n");
-    usersOptions.add(new String[] { "A) 0 Seconds", "B) Polar bear", "C) The snail", "D) Groundhogs" });
+    question.add("What animal hibernates the longest?");
+    usersOptions.add(new String[] { "A) Dinosaur", "B) Polar bear", "C) The snail", "D) Groundhogs" });
     answer.add("C"); // The snail
     level.add("Mideocer");
 
-    question.add("What is the largest mammal on Earth now? \n");
+    question.add("What is the largest mammal on Earth now?");
     usersOptions.add(new String[] { "A)Shark", "B)Dinosaur", "C)winner dog", "D)Blue whale" });
     answer.add("D");// Blue whale
     level.add("Mideocer");
 
-    question.add("What is a group of cats called?\n");
+    question.add("What is a group of cats called?");
     usersOptions.add(new String[] { "A)A clowder", "B) Drip bomb", "C)A gaggle", "D) A cuddle" });
     answer.add("A");// A clowder
     level.add("Mideocer");
 
-    question.add("Where would you find the world’s smallest street, Ebenezer Place? \n");
+    question.add("Where would you find the world’s smallest street, Ebenezer Place?");
     usersOptions.add(new String[] { "A)Brazil", "B)Scotland", "C)Italy", "D)Japan" });
     answer.add("B");// Scotland
     level.add("Mideocer");
 
-    question.add("Which animal is infamous for laughing?\n");
+    question.add("Which animal is infamous for laughing?");
     usersOptions.add(new String[] { "A)Elephant", "B)Bat ", "C)Hyena", "D)huskies" });
     answer.add("C");// Hyena
     level.add("Mideocer");
 /*------------------------------------------------------------------------------------------------------*/
        //These questions will pop up one by one, because the user typed in "HARD"
 
-        question.add("What product did ancient Romans use as toothpaste? \n");
+        question.add("What product did ancient Romans use as toothpaste?");
         usersOptions.add(new String[] { "A) icream ", "B) Shampo", "C) Urine", "D) Soap" });
         answer.add("C");// Urine
         level.add("Hard");
 
-        question.add("The longest hiccup attack in history lasted for how many years?\n");
+        question.add("The longest hiccup attack in history lasted for how many Seconds?");
         usersOptions.add(new String[] { "A) 68 Seconds", "B) 50 Seconds", "C) 1 Minute", "D) 30 Seconds" });
         answer.add("A"); // 68 Seconds
         level.add("Hard");
 
-        question.add("having the extream st of fear for being suck in a full room of people is known as what type of anxiety?\n");
+        question.add("having the extream st of fear for being suck in a full room of people is known as what type of anxiety?");
         usersOptions.add(new String[] { "A) Social anxiety disorder", "B)OCD", "C) Panic disorder", "D) Emetophobia" });
         answer.add("D");// Emetophobia
         level.add("Hard");
 
-        question.add("How many hearts does an octopus have?\n");
+        question.add("How many hearts does an octopus have?");
         usersOptions.add(new String[] { "A) 4", "B)3", "C) 2", "D) 8" });
         answer.add("B");// 3
         level.add("Hard");
 
-        question.add("What animal has the most teeth?\n");
+        question.add("What animal has the most teeth?");
         usersOptions.add(new String[] { "A) HUMANS", "B) Shark", "C) snail", "D)Gorila" });
         answer.add("C");// snail
         level.add("Hard");
 
-        question.add("This marsupial is the only animal in the world to poop in cubes?\n");
+        question.add("This marsupial is the only animal in the world to poop in cubes?");
         usersOptions.add(new String[] { "A) Wombat.", "B)Capybara", "C) Cats", "D)A Lama" });
         answer.add("A");// The wombat
         level.add("Hard");
 
  /*------------------------------------------------------------------------------------------------------*/
-  
-  //The Score int//
-int score = 0;
+  //here I will be combining all my data into one List for a Synchronized shuffling
+  ArrayList<Integer> indices = new ArrayList<>();
+  for (int j = 0; j< question.size(); j++){
+    indices.add(j);
+  }
+  Collections.shuffle(indices);
+  ArrayList<String> shuffledquestions = new ArrayList<>();
+  ArrayList<String[]> shuffledOptions = new ArrayList<>();
+  ArrayList<String> shuffledanswer = new ArrayList<>();
+  ArrayList<String> shuffledlevel = new ArrayList<>();
 
+  for(int j : indices){
+    shuffledquestions.add(question.get(j));
+    shuffledOptions.add(usersOptions.get(j));
+    shuffledanswer.add(answer.get(j));
+    shuffledlevel.add(level.get(j));
+   }  
+ 
+  question = shuffledquestions;
+  usersOptions = shuffledOptions;
+  answer = shuffledanswer;
+  level = shuffledlevel;
+
+// -------------------------------------------------------------------------
+
+//The Score int//
+int score = 0;
  int i;
 
 for(i = 0; i < question.size(); i++){
 if(!level.get(i).trim().equalsIgnoreCase(leadtothelevel)) continue;    //okay so I'm using ".trim()" so that it can ignore the little mistakes that there could be if the user places a lower case or an upper case it WON'T MATTER
+
 
 System.out.println("Question" + (i + 1) + ": " + question.get(i));
 
@@ -144,6 +169,7 @@ String userAnswer = input.nextLine();
       System.out.println("Sorry you have -1 points ☹️");
     }
  }
+
 // Difined the Score 
   if(score < 5){
     System.out.println("Sorry try again next time 🥲, you finished with " + score + " Points");
@@ -157,7 +183,7 @@ System.out.println("Would you like to try a different level? (yes/no)");
      String tryAgain = input.nextLine().trim().toLowerCase();
 
      if(!tryAgain.equals("yes")){
-        System.out.println("okay then, Thanks for coming to the one and only best Password Maker 😁! GOODBYE!!!!!!");
+        System.out.println("okay then, Thanks for coming and TESTING your Knowlege on the most Random questions on earth😁! GOODBYE!!!!!!");
       break;
     } 
     System.out.println();
