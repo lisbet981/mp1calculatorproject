@@ -46,8 +46,8 @@ private static void loadTask() throws IOException {
  }
 
 // Function 2 - saveTask ()
-private static void saveTask() { 
-    BufferedWriter writer = new BufferedWriter(new fileWriter(FILE_NAME));
+private static void saveTask() throws IOException { 
+    BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_NAME));
     for (String task : tasks);{
        writer.write(task);
     writer.newLine();  
