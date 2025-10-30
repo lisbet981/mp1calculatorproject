@@ -52,6 +52,7 @@ private static void saveTask() throws IOException {
        writer.write(task);
     writer.newLine();  
     }
+     System.out.println("Task saved ");
    writer.close();
 }
 
