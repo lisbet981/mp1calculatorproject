@@ -1,29 +1,62 @@
 
-    import java.io.BufferedWriter;
+ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+class student {
+  private String name;
+  private double grade;
+
+  public student(String name, double grade){
+    this.name = name;
+    this.grade = grade;
+  }
+
+  public String getName() {
+    return name;
+  }
+
+  public double getGrade() {
+    return grade;
+  }
+
+  public String getLetterGrade() {
+    if (grade >= 92)
+      return "A";
+    else if (grade >= 80)
+      return "B";
+    else if (grade >= 74)
+      return "C";
+    else if (grade >= 65)
+      return "D";
+    else
+      return "F";
+  }
+
+  public String toString() {
+    return name + "-" + grade + "% (" + getLetterGrade() + ")";
+  }
+}
+
 public class studenttracker {
- 
-  static final String ToDoList = "tasks.txt";
+    static final String ToDoList = "tasks.txt";
   static ArrayList<String> tasks = new ArrayList<>();
   static Scanner input = new Scanner(System.in);
-  public static void main(String[] args) throws IOException {
-
+public static void main(String[] args) throws IOException {
     loadTask();
 
-        System.out.println("Welcome, here you will be able to see your grade and what's your average letter Grade;");
-
+        System.out.println("Welcome, here you will be able to see your grade and what's your average letter Grade,");
+        System.out.println("In the part below you answer the following question and once you filed it out you will be able to view your grade when you enter number \"9\"; \n");
     int choice;
     boolean running = true; 
 
     while(running){
       System.out.println("1) Add your First and Last Name");
       System.out.println("2) Add your age");
-      System.out.println("3) Add your Year in School");
+      System.out.println("3) Add your school Year");
       System.out.println("4) Add your Current Grade in AP Geography");
       System.out.println("5) Add your Current Grade in AP History");
       System.out.println("6) Add your Current Grade in Home Economics");
@@ -36,6 +69,7 @@ public class studenttracker {
        choice = input.nextInt();
     
       
+
       switch(choice){
         case 1 -> addName(); // Done working on this
         case 2 -> addage(); // Done working on this
@@ -84,14 +118,14 @@ public class studenttracker {
     static void addAPGeography() {
         input.nextLine();
         System.out.print("Enter your Current Grade in AP Geography:");
-        String GeographyGrade = input.nextLine();
+        int GeographyGrade = input.nextInt();
         System.out.println(" added ✅");
     }
 
     static void addAPHistory() {
         input.nextLine();
         System.out.print("Enter your Current Grade in AP History: ");
-        String HistoryGrade = input.nextLine();
+        int HistoryGrade = input.nextInt();
         System.out.println(" added ✅");
 
     }
@@ -99,24 +133,20 @@ public class studenttracker {
     static void addGym() {
         input.nextLine();
         System.out.print("Enter your Current Grade in Home Economics:");
-        String EconomicsGrade = input.nextLine();
+        int EconomicsGrade = input.nextInt();
         System.out.println(" added ✅");
     }
 
     static void addEconomics() {
         input.nextLine();
         System.out.print("your Current Grade in Gym:");
-        String GymGrade = input.nextLine();
+        int GymGrade = input.nextInt();
         System.out.println(" added ✅");
     }
 
-// while (!ClassAverage.equalsIgnoreCase("High") && !ClassAverage.equalsIgnoreCase("Medium")
-    //       && !ClassAverage.equalsIgnoreCase("Low")) {
-    //     System.out.println("Invalid priority. Enter High, Medium, or Low:");
-    //     ClassAverage = input.nextLine().trim();
-    //   }
-    //     String task = desc + "[Priority:" + ClassAverage + "]";
-    //   tasks.add(task);
+
+    String overallGrade;
+    char letterGrade;
 
 // ---------- removeTask(); --------------------
 static void removeTask() {
@@ -138,6 +168,8 @@ static void removeTask() {
   }
 }
 
+
+// }
 // ----------------- displayTasks(); ----------------------
 static void displayTasks(){
   if(tasks.isEmpty()){
